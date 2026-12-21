@@ -650,7 +650,9 @@ class MuseGlimmerVisionModel(nn.Module):
         self.config = config
         self.merge_size = config.merge_size
         self.patch_size = config.patch_size
-        self.video_compression_ratio = int(getattr(config, "video_compression_ratio", 1))
+        self.video_compression_ratio = int(
+            getattr(config, "video_compression_ratio", 1)
+        )
         self.video_pool_factor = math.isqrt(self.video_compression_ratio)
         # Square position grid; the window is the full extent of that grid.
         self.window_size = config.pos_emb_height * config.patch_size
@@ -748,8 +750,7 @@ class MuseGlimmerVisionModel(nn.Module):
                     pool_factor,
                     dim,
                 )
-                .float()
-                .mean(dim=(2, 4))
+                .mean(dim=(2, 4), dtype=torch.float32)
                 .to(hidden_states.dtype)
                 .reshape(-1, dim)
             )
